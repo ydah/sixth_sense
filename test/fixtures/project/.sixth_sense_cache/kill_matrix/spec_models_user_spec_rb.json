@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "engine": "sixth_sense/matrix",
+  "mode": "matrix",
+  "test_files": [
+    "spec/models/user_spec.rb"
+  ],
+  "metadata": {
+    "timeout_policy": "killed",
+    "sampling": {
+      "sampled": false,
+      "strategy": "none",
+      "generated_count": 2,
+      "selected_count": 2,
+      "excluded_count": 0
+    },
+    "warnings": []
+  },
+  "subjects": [
+    {
+      "expression": "User",
+      "source_digest": "sha256:c23b5ab2ec747f56174913e25185cf3be6a3de9a86c400f4e20daa44750139e5",
+      "mutants": [
+        {
+          "id": "m-74a933a99fc3",
+          "operator": "string_literal_replacement",
+          "location": {
+            "file": "app/models/user.rb",
+            "line": 5
+          },
+          "diff": "-    \"Ada\"\n+    \"Ada__mutant__\"\n",
+          "status": "killed",
+          "killed_by": [
+            "spec/models/user_spec.rb[1:1]"
+          ],
+          "executed": [
+            "spec/models/user_spec.rb[1:1]",
+            "spec/models/user_spec.rb[1:2]"
+          ],
+          "timed_out": [],
+          "metadata": {
+            "timeout_policy": "killed"
+          }
+        },
+        {
+          "id": "m-98d4c2733dff",
+          "operator": "integer_literal_replacement",
+          "location": {
+            "file": "app/models/user.rb",
+            "line": 9
+          },
+          "diff": "-    42\n+    43\n",
+          "status": "killed",
+          "killed_by": [
+            "spec/models/user_spec.rb[1:1]"
+          ],
+          "executed": [
+            "spec/models/user_spec.rb[1:1]",
+            "spec/models/user_spec.rb[1:2]"
+          ],
+          "timed_out": [],
+          "metadata": {
+            "timeout_policy": "killed"
+          }
+        }
+      ]
+    }
+  ]
+}

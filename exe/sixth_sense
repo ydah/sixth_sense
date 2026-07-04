@@ -1,0 +1,7 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "sixth_sense"
+require "sixth_sense/cli"
+
+exit SixthSense::CLI.new.run(ARGV)

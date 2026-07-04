@@ -1,0 +1,15 @@
+/.bundle/
+/.sixth_sense_cache/
+!/test/fixtures/project/.sixth_sense_cache/
+!/test/fixtures/project/.sixth_sense_cache/**
+/.yardoc
+/_yardoc/
+/coverage/
+/doc/
+/pkg/
+/sixth_sense-*.gem
+/spec/reports/
+/tmp/
+
+# rspec failure tracking
+.rspec_status
