@@ -62,6 +62,10 @@ Explain an analyzer and its references:
 ruby -Ilib exe/sixth_sense explain adequacy/mutation
 ```
 
+## Documentation
+
+- [Scoring rationale and research basis](docs/scoring-rationale.md)
+
 ## Capabilities
 
 - RSpec, Minitest, and test-unit discovery and parsing.
