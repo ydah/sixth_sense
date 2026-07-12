@@ -737,6 +737,29 @@ class SixthSenseTest < Minitest::Test
     end
   end
 
+  def test_mutation_generator_skips_condition_negation_for_ternary_expressions
+    Dir.mktmpdir do |dir|
+      path = File.join(dir, "sample.rb")
+      File.write(
+        path,
+        <<~RUBY
+          class Sample
+            def value(enabled)
+              enabled ? 1 : 0
+            end
+          end
+        RUBY
+      )
+      unit = SixthSense::Model::CodeUnit.new(path: path, constants: ["Sample"], methods: ["value"])
+      plan = SixthSense::MutationPlan.new(engine: "mutant", mode: "matrix", subjects: ["Sample#value"], test_files: [], source_units: [unit.to_h])
+
+      result = SixthSense::MutationMatrixMutantGenerator.new(config: { "max_mutants" => 100 }).generate(plan)
+      condition_mutants = result.fetch(:mutants).select { |mutant| mutant.operator == "condition_negation" }
+
+      assert_empty condition_mutants
+    end
+  end
+
   def test_mutation_generator_mutates_implicit_return_values
     Dir.mktmpdir do |dir|
       path = File.join(dir, "sample.rb")
@@ -757,6 +780,31 @@ class SixthSenseTest < Minitest::Test
       return_mutants = result.fetch(:mutants).select { |mutant| mutant.operator == "return_value_nil" }
 
       assert return_mutants.any? { |mutant| mutant.original == "1 + 2" && mutant.replacement == "nil" }
+    end
+  end
+
+  def test_mutation_generator_skips_implicit_return_for_method_level_rescue
+    Dir.mktmpdir do |dir|
+      path = File.join(dir, "sample.rb")
+      File.write(
+        path,
+        <<~RUBY
+          class Sample
+            def value
+              1
+            rescue StandardError
+              0
+            end
+          end
+        RUBY
+      )
+      unit = SixthSense::Model::CodeUnit.new(path: path, constants: ["Sample"], methods: ["value"])
+      plan = SixthSense::MutationPlan.new(engine: "mutant", mode: "matrix", subjects: ["Sample#value"], test_files: [], source_units: [unit.to_h])
+
+      result = SixthSense::MutationMatrixMutantGenerator.new(config: { "max_mutants" => 100 }).generate(plan)
+      return_mutants = result.fetch(:mutants).select { |mutant| mutant.operator == "return_value_nil" }
+
+      assert_empty return_mutants
     end
   end
 

@@ -248,6 +248,8 @@ module SixthSense
 
     def conditional_mutations(path, node)
       location = node.respond_to?(:if_keyword_loc) ? node.if_keyword_loc : node.keyword_loc
+      return [] unless location
+
       replacement = node.is_a?(Prism::UnlessNode) || location.slice == "unless" ? "if" : "unless"
       [range_mutation(path, "condition_negation", location, replacement)]
     end
@@ -269,8 +271,11 @@ module SixthSense
     end
 
     def implicit_return_mutations(path, node)
-      statements = node.body&.body
-      return [] if statements.nil? || statements.empty?
+      body = node.body
+      return [] unless body.is_a?(Prism::StatementsNode)
+
+      statements = body.body
+      return [] if statements.empty?
 
       last_statement = statements.last
       return [] if last_statement.is_a?(Prism::NilNode) || last_statement.is_a?(Prism::ReturnNode)
