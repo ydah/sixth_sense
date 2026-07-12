@@ -188,7 +188,7 @@ module SixthSense
       test_case = entry.fetch(:test_case)
       case framework
       when :rspec
-        [ruby, *load_path_args, "-e", rspec_runner_source, "--", "--options", File::NULL, "#{test_case.location.path}:#{test_case.location.line}"]
+        [ruby, *load_path_args, "-e", rspec_runner_source, "--", "#{test_case.location.path}:#{test_case.location.line}"]
       when :minitest
         [ruby, *load_path_args, "-e", minitest_runner_source, test_case.location.path, test_case.id.split(":", 2).last]
       when :test_unit

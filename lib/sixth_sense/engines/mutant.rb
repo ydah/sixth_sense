@@ -245,7 +245,7 @@ module SixthSense
       def neutral_run!(plan)
         runs = @config.fetch("neutral_runs", 2).to_i
         statuses = runs.times.map do
-          command = [RbConfig.ruby, "-I", @config.fetch("load_path", "lib"), "-e", "require 'rspec/core'; require 'rspec/expectations'; exit RSpec::Core::Runner.run(ARGV)", "--", "--options", File::NULL, *plan.test_files]
+          command = [RbConfig.ruby, "-I", @config.fetch("load_path", "lib"), "-e", "require 'rspec/core'; require 'rspec/expectations'; exit RSpec::Core::Runner.run(ARGV)", "--", *plan.test_files]
           _stdout, stderr, status = Open3.capture3(*command)
           raise Error, "neutral run failed: #{stderr}" unless status.success?
 

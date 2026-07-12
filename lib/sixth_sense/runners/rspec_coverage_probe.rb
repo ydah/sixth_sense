@@ -13,8 +13,8 @@ module SixthSense
           require "rspec/expectations"
 
           Coverage.start(lines: true, branches: true)
-          status = RSpec::Core::Runner.run(["--options", File::NULL, "#{spec_path}:#{line}"], StringIO.new, StringIO.new)
-          result = Coverage.result
+          status = RSpec::Core::Runner.run(["#{spec_path}:#{line}"], StringIO.new, StringIO.new)
+          result = Coverage.peek_result
           write_snapshot(result)
           exit(status)
         rescue LoadError => error

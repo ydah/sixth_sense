@@ -152,7 +152,7 @@ module SixthSense
         require "rspec/core"
         require "rspec/expectations"
 
-        RSpec::Core::Runner.run(["--options", File::NULL, "#{test_case.location.path}:#{test_case.location.line}"], StringIO.new, StringIO.new).zero?
+        RSpec::Core::Runner.run(["#{test_case.location.path}:#{test_case.location.line}"], StringIO.new, StringIO.new).zero?
       end
 
       def run_minitest_in_process(test_case)

@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require_relative "../../app/models/user"
-
 RSpec.describe User do
   let(:user) { User.new }
   before do

@@ -236,16 +236,18 @@ class SixthSenseTest < Minitest::Test
   end
 
   def test_level_one_collects_coverage_and_checked_coverage
-    reports = SixthSense::AnalysisRunner.new(config: SixthSense::Config.new).analyze(
-      paths: ["test/fixtures/project/spec"],
-      level: 1
-    )
-    scores = reports.fetch(0).axis_scores.to_h { |score| [score.axis, score] }
+    in_fixture_project do
+      reports = SixthSense::AnalysisRunner.new(config: SixthSense::Config.new).analyze(
+        paths: ["spec"],
+        level: 1
+      )
+      scores = reports.fetch(0).axis_scores.to_h { |score| [score.axis, score] }
 
-    assert scores[:adequacy].measured?
-    assert_operator scores[:adequacy].value, :>, 0
-    assert_equal :medium, scores[:adequacy].confidence
-    assert scores[:redundancy].measured?
+      assert scores[:adequacy].measured?
+      assert_operator scores[:adequacy].value, :>, 0
+      assert_equal :medium, scores[:adequacy].confidence
+      assert scores[:redundancy].measured?
+    end
   end
 
   def test_checked_coverage_marks_assertion_subject_execution
