@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | sixth_sense</title>
+  <meta name="description" content="Compare coverage, mutation results and redundancy to find gaps in a test suite.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">sixth_sense</a>
+    <a href="https://github.com/ydah/sixth_sense">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#usage">Usage</a>
+<a href="#documentation">Documentation</a>
+<a href="#capabilities">Capabilities</a>
+<a href="#configuration">Configuration</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/sixth_sense#readme">sixth_sense README on main</a>. Check the <a href="https://rubygems.org/gems/sixth_sense">published version</a> for release availability.</p>
+<h2 id="usage">Usage</h2>
+<p>Run a static quality and redundancy pass:</p>
+<pre><code class="language-sh">ruby -Ilib exe/sixth_sense analyze spec --level 0
+</code></pre>
+<p>Run coverage and checked-coverage analysis:</p>
+<pre><code class="language-sh">ruby -Ilib exe/sixth_sense analyze spec --level 1 --format json
+</code></pre>
+<p>Run Level 2 analysis after producing mutation cache data:</p>
+<pre><code class="language-sh">ruby -Ilib exe/sixth_sense mutation-run spec --mutation-mode matrix
+ruby -Ilib exe/sixth_sense analyze spec --level 2
+</code></pre>
+<p>Use guard mode in CI:</p>
+<pre><code class="language-sh">ruby -Ilib exe/sixth_sense guard --diff origin/main
+</code></pre>
+<p>Explain an analyzer and its references:</p>
+<pre><code class="language-sh">ruby -Ilib exe/sixth_sense explain adequacy/mutation
+</code></pre>
+<h2 id="documentation">Documentation</h2>
+<ul>
+<li><a href="https://github.com/ydah/sixth_sense/blob/main/docs/scoring-rationale.md">Scoring rationale and research basis</a></li>
+</ul>
+<h2 id="capabilities">Capabilities</h2>
+<ul>
+<li>RSpec, Minitest, and test-unit discovery and parsing.</li>
+<li>Per-example coverage through subprocess probes, plus in-process coverage mode.</li>
+<li>TracePoint checked coverage with windowed and strict modes.</li>
+<li>Built-in mutation matrix producer for RSpec, Minitest, and test-unit.</li>
+<li>External <code>mutant</code> score ingestion when available.</li>
+<li>Console, JSON, Markdown, HTML, and SARIF reports.</li>
+<li>Baseline ratcheting for gradual adoption.</li>
+<li>Plugin hooks for custom adapters and analyzers.</li>
+</ul>
+<h2 id="configuration">Configuration</h2>
+<p>Create <code>.sixth_sense.yml</code> when defaults need to be adjusted:</p>
+<pre><code class="language-yaml">guardrail:
+  fail_under:
+    adequacy: 70
+    redundancy: 60
+    quality: 75
+  require_level: 1
+  ratchet: true
+  tolerance: 1.0
+coverage:
+  enabled: true
+  load_path: lib
+  checked_mode: windowed # windowed | strict
+  checked_window: 20
+adequacy:
+  coverage_transform: raw # raw | calibrated
+  coverage_gamma: 0.5
+mutation:
+  cache_dir: .sixth_sense_cache/kill_matrix
+  mode: score # score | matrix
+  score_engine: auto # auto | mutant | builtin
+  timeout: 10
+  timeout_policy: killed # killed | separate
+  max_mutants: 500
+  equivalent_threshold: 0.2
+  operators:
+    exclude: []
+</code></pre>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/sixth_sense">RubyGems</a>
+  <a href="https://github.com/ydah/sixth_sense#readme">README</a>
+  <a href="https://github.com/ydah/sixth_sense/issues">Issues</a>
+</footer>
+</body>
+</html>
